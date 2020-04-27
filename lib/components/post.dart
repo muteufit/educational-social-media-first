@@ -33,7 +33,8 @@ class Post extends StatelessWidget {
               ),
               title: Text(
                 postScheme.title,
-                style: TextStyle(fontSize: 30),
+                style:
+                    TextStyle(fontSize: MediaQuery.of(context).size.width / 15),
               ),
               subtitle: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -47,7 +48,8 @@ class Post extends StatelessWidget {
                   ),
                   Text(
                     postScheme.fullName,
-                    style: TextStyle(fontSize: 30),
+                    style: TextStyle(
+                        fontSize: MediaQuery.of(context).size.width / 20),
                   ),
                 ],
               ),
@@ -69,7 +71,7 @@ class Post extends StatelessWidget {
           ],
         ),
       ),
-      color: Colors.white70,
+      color: Colors.white,
       margin: EdgeInsets.all(10),
       elevation: 3,
       shape: RoundedRectangleBorder(

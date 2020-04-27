@@ -1,32 +1,24 @@
-import 'dart:convert';
-
 import 'package:educational_social_media_first/constants.dart';
 import 'package:educational_social_media_first/screens/Home.dart';
+import 'package:educational_social_media_first/services/api_requests.dart';
+import 'package:educational_social_media_first/services/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:educational_social_media_first/components/sign_button.dart';
 import 'package:educational_social_media_first/screens/signup.dart';
-import 'package:http/http.dart';
 import 'package:page_transition/page_transition.dart';
 
 class SignIn extends StatelessWidget {
-  String _password;
-  String _username;
+  String _password = '';
+  String _username = '';
 
-  Future postData(Map map) async {
-    var response = await post(
-      'https://gitlearn-api.herokuapp.com/authentication/authenticate',
-      body: json.encode(map),
-      headers: {'Content-Type': 'application/json'},
-    );
-    return response;
-  }
+  ApiRequests _apiRequests = ApiRequests();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Center(
+      body: Center(
+        child: SingleChildScrollView(
           child: Padding(
             padding: EdgeInsets.symmetric(vertical: 40, horizontal: 10),
             child: Column(
@@ -63,7 +55,7 @@ class SignIn extends StatelessWidget {
                           keyboardType: TextInputType.text,
                           decoration: InputDecoration(
                             border: InputBorder.none,
-                            hintText: 'user@example.com',
+                            hintText: 'UserName',
                             filled: true,
                             fillColor: offWhite,
                           ),
@@ -143,19 +135,40 @@ class SignIn extends StatelessWidget {
                 SignButton(
                   fillColor: buttonColor,
                   onPressed: () async {
-                    var response = await postData(
-                        {'username': _username, 'password': _password});
-                    if (response.statusCode == 200) {
-                      Navigator.pop(context);
-                      Navigator.push(
-                        context,
-                        PageTransition(
-                          type: PageTransitionType.leftToRight,
-                          child: Home(),
-                        ),
+                    if (_username == '' || _password == '') {
+                      showToast(
+                        backgroundColor: Colors.red,
+                        context: context,
+                        fontColor: Colors.white,
+                        msg: 'Fill All Fields',
                       );
                     } else {
-                      print('error');
+                      var response = await _apiRequests.postData(
+                          'https://gitlearn-api.herokuapp.com/authentication/authenticate',
+                          {'username': _username, 'password': _password});
+                      if (response.statusCode == 200) {
+                        showToast(
+                          backgroundColor: buttonColor,
+                          context: context,
+                          fontColor: Colors.white,
+                          msg: 'Signed',
+                        );
+                        Navigator.pop(context);
+                        Navigator.push(
+                          context,
+                          PageTransition(
+                            type: PageTransitionType.leftToRight,
+                            child: Home(),
+                          ),
+                        );
+                      } else {
+                        showToast(
+                          backgroundColor: Colors.red,
+                          context: context,
+                          fontColor: Colors.white,
+                          msg: 'UserName or Password are Wrong',
+                        );
+                      }
                     }
                   },
                   radius: 20,

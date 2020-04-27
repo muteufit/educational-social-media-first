@@ -1,22 +1,13 @@
-import 'dart:convert';
-
 import 'package:educational_social_media_first/components/drawer.dart';
 import 'package:educational_social_media_first/components/post.dart';
-import 'package:educational_social_media_first/constants.dart';
 import 'package:educational_social_media_first/models/post.dart';
 import 'package:educational_social_media_first/screens/add_post.dart';
+import 'package:educational_social_media_first/services/api_requests.dart';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart';
 import 'package:page_transition/page_transition.dart';
 
 class Home extends StatelessWidget {
-  Future<List> getData() async {
-    var response = await get('https://gitlearn-api.herokuapp.com/post/all');
-    var data = json.decode(response.body);
-
-    return data;
-  }
-
+  ApiRequests _apiRequests = ApiRequests();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -37,17 +28,19 @@ class Home extends StatelessWidget {
         ],
         title: Text('Home'),
       ),
-      backgroundColor: Colors.white10,
+      backgroundColor: Colors.white.withOpacity(0.9),
       drawer: DrawerCU(),
       body: FutureBuilder(
-        future: getData(),
+        future:
+            _apiRequests.getData('https://gitlearn-api.herokuapp.com/post/all'),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.done) {
+            List reversedList = snapshot.data.reversed.toList();
             return ListView.builder(
               shrinkWrap: true,
               itemCount: snapshot.data.length,
               itemBuilder: (context, index) {
-                var data = snapshot.data[index];
+                var data = reversedList[index];
                 return Post(
                   PostScheme(
                     id: data['id'],
