@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:educational_social_media_first/screens/home.dart';
 import 'package:educational_social_media_first/services/api_requests.dart';
 import 'package:educational_social_media_first/services/toast.dart';
@@ -8,7 +6,6 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:educational_social_media_first/components/sign_button.dart';
 import 'package:educational_social_media_first/screens/signin.dart';
 import 'package:educational_social_media_first/constants.dart';
-import 'package:http/http.dart';
 import 'package:page_transition/page_transition.dart';
 
 class SignUp extends StatelessWidget {

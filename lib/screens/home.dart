@@ -5,8 +5,8 @@ import 'package:educational_social_media_first/models/post.dart';
 import 'package:educational_social_media_first/screens/add_post.dart';
 import 'package:educational_social_media_first/services/api_requests.dart';
 import 'package:educational_social_media_first/services/connection_stream.dart';
-import 'package:educational_social_media_first/services/toast.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:page_transition/page_transition.dart';
 
 class Home extends StatefulWidget {
@@ -19,16 +19,12 @@ class _HomeState extends State<Home> {
 
   var _streamSub = ConnectStream().stream;
 
-  initStream(BuildContext context) {
-    var _mystream = _streamSub.listen(
-      (status) {
+  initStream() {
+    _streamSub.listen(
+      (status) async {
         if (status == false) {
-          showToast(
-            context: context,
-            msg: 'offline',
-            backgroundColor: Colors.red,
-            fontColor: Colors.white,
-          );
+          checkConnection();
+          //todo here you put offline logic
         }
       },
     );
@@ -44,12 +40,12 @@ class _HomeState extends State<Home> {
   @override
   void initState() {
     super.initState();
-    //checkConnection();
+    initStream();
+    checkConnection();
   }
 
   @override
   Widget build(BuildContext context) {
-    initStream(context);
     return Scaffold(
       appBar: AppBar(
         actions: <Widget>[
@@ -111,7 +107,19 @@ class _HomeState extends State<Home> {
                 }
               },
             )
-          : Center(child: Text('offline')),
+          : Center(
+              child: Column(
+              children: <Widget>[
+                Icon(
+                  Icons.signal_wifi_off,
+                  size: MediaQuery.of(context).size.width / 20,
+                ),
+                SizedBox(
+                  height: MediaQuery.of(context).size.width / 10,
+                ),
+                Text('Offline'),
+              ],
+            )),
     );
   }
 }
