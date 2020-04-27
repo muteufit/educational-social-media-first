@@ -1,3 +1,4 @@
+import 'package:educational_social_media_first/constants.dart';
 import 'package:educational_social_media_first/screens/home.dart';
 import 'package:flutter/material.dart';
 
@@ -10,6 +11,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       darkTheme: ThemeData.dark(),
       theme: ThemeData(
+        appBarTheme: AppBarTheme(color: buttonColor),
         fontFamily: 'Lato',
       ),
       home: Home(),

@@ -1,5 +1,4 @@
 import 'package:educational_social_media_first/components/post.dart';
-import 'package:educational_social_media_first/constants.dart';
 import 'package:educational_social_media_first/models/post.dart';
 import 'package:flutter/material.dart';
 
@@ -12,11 +11,9 @@ class Category extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(category),
-        backgroundColor: buttonColor,
       ),
       body: ListView.builder(
         shrinkWrap: true,
-        itemExtent: 300,
         itemCount: 10,
         itemBuilder: (context, index) {
           return Post(

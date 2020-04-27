@@ -8,7 +8,6 @@ class AddPost extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: buttonColor,
         title: Text('Post'),
       ),
       body: SingleChildScrollView(

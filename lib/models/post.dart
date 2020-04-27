@@ -6,10 +6,10 @@ class PostScheme {
   final int likes;
   final int disLikes;
   final String userImageUrl;
-  final String userId;
+  final int id;
 
   PostScheme({
-    this.userId,
+    this.id,
     this.disLikes,
     this.date,
     this.fullName,

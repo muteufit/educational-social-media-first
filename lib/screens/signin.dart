@@ -1,14 +1,27 @@
+import 'dart:convert';
+
 import 'package:educational_social_media_first/constants.dart';
 import 'package:educational_social_media_first/screens/Home.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:educational_social_media_first/components/sign_button.dart';
 import 'package:educational_social_media_first/screens/signup.dart';
+import 'package:http/http.dart';
 import 'package:page_transition/page_transition.dart';
 
 class SignIn extends StatelessWidget {
-  //String _password;
-  //String _email;
+  String _password;
+  String _username;
+
+  Future postData(Map map) async {
+    var response = await post(
+      'https://gitlearn-api.herokuapp.com/authentication/authenticate',
+      body: json.encode(map),
+      headers: {'Content-Type': 'application/json'},
+    );
+    return response;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -41,12 +54,13 @@ class SignIn extends StatelessWidget {
                       Expanded(
                           flex: 1,
                           child: FaIcon(
-                            FontAwesomeIcons.mailBulk,
+                            FontAwesomeIcons.userCircle,
                             size: 15,
                           )),
                       Expanded(
                         flex: 10,
                         child: TextField(
+                          keyboardType: TextInputType.text,
                           decoration: InputDecoration(
                             border: InputBorder.none,
                             hintText: 'user@example.com',
@@ -54,7 +68,7 @@ class SignIn extends StatelessWidget {
                             fillColor: offWhite,
                           ),
                           onChanged: (value) {
-                            //_email = value;
+                            _username = value;
                           },
                         ),
                       ),
@@ -85,7 +99,7 @@ class SignIn extends StatelessWidget {
                             fillColor: offWhite,
                           ),
                           onChanged: (value) {
-                            //_password = value;
+                            _password = value;
                           },
                         ),
                       ),
@@ -128,15 +142,21 @@ class SignIn extends StatelessWidget {
                 SizedBox(height: 30),
                 SignButton(
                   fillColor: buttonColor,
-                  onPressed: () {
-                    Navigator.pop(context);
-                    Navigator.push(
-                      context,
-                      PageTransition(
-                        type: PageTransitionType.leftToRight,
-                        child: Home(),
-                      ),
-                    );
+                  onPressed: () async {
+                    var response = await postData(
+                        {'username': _username, 'password': _password});
+                    if (response.statusCode == 200) {
+                      Navigator.pop(context);
+                      Navigator.push(
+                        context,
+                        PageTransition(
+                          type: PageTransitionType.leftToRight,
+                          child: Home(),
+                        ),
+                      );
+                    } else {
+                      print('error');
+                    }
                   },
                   radius: 20,
                   fontColor: Colors.white,

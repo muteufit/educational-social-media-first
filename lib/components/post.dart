@@ -1,132 +1,76 @@
 import 'package:educational_social_media_first/models/post.dart';
+import 'package:educational_social_media_first/screens/post_page.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:page_transition/page_transition.dart';
 
-class Post extends StatefulWidget {
+class Post extends StatelessWidget {
   final PostScheme postScheme;
   Post(this.postScheme);
-  @override
-  _PostState createState() => _PostState();
-}
-
-class _PostState extends State<Post> {
-  bool liked;
 
   @override
   Widget build(BuildContext context) {
     return Card(
       child: Padding(
-        padding: EdgeInsets.all(10),
+        padding: EdgeInsets.all(20),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            SizedBox(height: 10),
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                GestureDetector(
-                  onTap: () {},
-                  child: Row(
-                    children: <Widget>[
-                      CircleAvatar(
-                        backgroundImage: NetworkImage(
-                          widget.postScheme.userImageUrl,
-                        ),
-                        backgroundColor: Colors.blueGrey,
-                        radius: MediaQuery.of(context).size.width / 15,
-                      ),
-                      SizedBox(width: 10),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          Text(
-                            widget.postScheme.fullName,
-                            style: TextStyle(fontSize: 20),
-                          ),
-                          Text(
-                            widget.postScheme.date,
-                            style: TextStyle(
-                              fontSize: 10,
-                              color: Colors.black38,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: 10),
-                Text(
-                  widget.postScheme.title,
-                  style: TextStyle(fontSize: 15),
-                ),
-                SizedBox(height: 5),
-                Text(
-                  widget.postScheme.body,
-                  style: TextStyle(
-                    fontSize: 10,
-                  ),
-                  textAlign: TextAlign.justify,
-                ),
-              ],
+            Text(
+              postScheme.date,
+              style: TextStyle(
+                fontSize: 20,
+                color: Colors.black38,
+              ),
             ),
-            Row(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: <Widget>[
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    IconButton(
-                      icon: FaIcon(
-                        FontAwesomeIcons.solidThumbsUp,
-                        color: liked == true ? Colors.red : Colors.black38,
-                      ),
-                      onPressed: () {
-                        setState(() => liked == null
-                            ? liked = true
-                            : liked =
-                                liked == false ? liked = true : liked = null);
-                      },
-                    ),
-                    SizedBox(height: 5),
-                    Text(
-                      widget.postScheme.likes.toString(),
-                      style: TextStyle(fontSize: 10),
-                    )
-                  ],
+            ListTile(
+              leading: CircleAvatar(
+                backgroundImage: NetworkImage(
+                  postScheme.userImageUrl,
                 ),
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    IconButton(
-                      icon: FaIcon(
-                        FontAwesomeIcons.solidThumbsDown,
-                        color: liked == false ? Colors.red : Colors.black38,
+                backgroundColor: Colors.blueGrey,
+                radius: MediaQuery.of(context).size.width / 15,
+              ),
+              title: Text(
+                postScheme.title,
+                style: TextStyle(fontSize: 30),
+              ),
+              subtitle: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  FaIcon(
+                    FontAwesomeIcons.bookReader,
+                    color: Colors.black38,
+                  ),
+                  SizedBox(
+                    width: 5,
+                  ),
+                  Text(
+                    postScheme.fullName,
+                    style: TextStyle(fontSize: 30),
+                  ),
+                ],
+              ),
+              trailing: GestureDetector(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      PageTransition(
+                        type: PageTransitionType.leftToRight,
+                        child: PostPage(
+                          id: postScheme.id,
+                          title: postScheme.title,
+                        ),
                       ),
-                      onPressed: () {
-                        setState(() => liked == null
-                            ? liked = false
-                            : liked =
-                                liked == true ? liked = false : liked = null);
-                      },
-                    ),
-                    SizedBox(height: 5),
-                    Text(
-                      widget.postScheme.disLikes.toString(),
-                      style: TextStyle(fontSize: 10),
-                    )
-                  ],
-                ),
-              ],
+                    );
+                  },
+                  child: FaIcon(FontAwesomeIcons.arrowRight)),
             ),
           ],
         ),
       ),
-      color: Colors.white,
-      margin: EdgeInsets.all(8),
+      color: Colors.white70,
+      margin: EdgeInsets.all(10),
       elevation: 3,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
